@@ -694,6 +694,8 @@ properties:
     $ref: "https://ucentral.io/schema/v1/switch/acl/"
   pim:
     $ref: "https://ucentral.io/schema/v1/switch/pim/"
+  erps:
+    $ref: "https://ucentral.io/schema/v1/switch/erps/"
   dns:
     description: Define a global list of dns servers.
     type: array

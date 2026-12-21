@@ -1572,6 +1572,275 @@
                 }
             }
         },
+        "switch.erps": {
+            "type": "object",
+            "properties": {
+                "enable": {
+                    "type": "boolean",
+                    "examples": [
+                        true
+                    ]
+                },
+                "node-id": {
+                    "type": "string",
+                    "pattern": "^([0-9A-Fa-f]{2}-){5}[0-9A-Fa-f]{2}$",
+                    "examples": [
+                        "00-11-22-33-44-55"
+                    ]
+                },
+                "on-apply-failure": {
+                    "type": "string",
+                    "enum": [
+                        "keep-ports-down",
+                        "restore-ports"
+                    ],
+                    "default": "keep-ports-down",
+                    "examples": [
+                        "keep-ports-down"
+                    ]
+                },
+                "vlan-groups": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9_-]{1,12}$",
+                                "examples": [
+                                    "data-vlans"
+                                ]
+                            },
+                            "vlans": {
+                                "type": "array",
+                                "items": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 4094
+                                },
+                                "examples": [
+                                    [
+                                        10,
+                                        20
+                                    ]
+                                ]
+                            }
+                        },
+                        "required": [
+                            "name",
+                            "vlans"
+                        ]
+                    }
+                },
+                "rings": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9_-]{1,12}$",
+                                "examples": [
+                                    "ring1"
+                                ]
+                            },
+                            "west-port": {
+                                "type": "string",
+                                "pattern": "^Ethernet[0-9]+$",
+                                "examples": [
+                                    "Ethernet1"
+                                ]
+                            },
+                            "east-port": {
+                                "type": "string",
+                                "pattern": "^Ethernet[0-9]+$",
+                                "examples": [
+                                    "Ethernet2"
+                                ]
+                            },
+                            "exclusion-vlan-groups": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                },
+                                "examples": [
+                                    [
+                                        "vg-excluded"
+                                    ]
+                                ]
+                            }
+                        },
+                        "required": [
+                            "name",
+                            "west-port"
+                        ]
+                    }
+                },
+                "instances": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9_-]{1,12}$",
+                                "examples": [
+                                    "inst1"
+                                ]
+                            },
+                            "id": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 255,
+                                "examples": [
+                                    1
+                                ]
+                            },
+                            "ring": {
+                                "type": "string",
+                                "examples": [
+                                    "ring1"
+                                ]
+                            },
+                            "control-vlan": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 4094,
+                                "examples": [
+                                    100
+                                ]
+                            },
+                            "inclusion-vlan-groups": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                },
+                                "examples": [
+                                    [
+                                        "vg100"
+                                    ]
+                                ]
+                            },
+                            "rpl-role": {
+                                "type": "string",
+                                "enum": [
+                                    "owner",
+                                    "neighbor"
+                                ],
+                                "examples": [
+                                    "owner"
+                                ]
+                            },
+                            "guard-timer": {
+                                "type": "integer",
+                                "minimum": 10,
+                                "maximum": 2000,
+                                "multipleOf": 10,
+                                "default": 500,
+                                "examples": [
+                                    500
+                                ]
+                            },
+                            "holdoff-timer": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 10000,
+                                "multipleOf": 100,
+                                "default": 0,
+                                "examples": [
+                                    0
+                                ]
+                            },
+                            "wtr-timer": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 12,
+                                "default": 5,
+                                "examples": [
+                                    5
+                                ]
+                            },
+                            "revertive": {
+                                "type": "boolean",
+                                "examples": [
+                                    true
+                                ]
+                            },
+                            "meg-level": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 7,
+                                "default": 1,
+                                "examples": [
+                                    1
+                                ]
+                            },
+                            "raps-def-mac": {
+                                "type": "boolean",
+                                "default": true,
+                                "examples": [
+                                    true
+                                ]
+                            },
+                            "major-ring": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z0-9_-]{1,12}$",
+                                "examples": [
+                                    "inst1"
+                                ]
+                            },
+                            "raps-without-vc": {
+                                "type": "boolean",
+                                "examples": [
+                                    true
+                                ]
+                            },
+                            "propagate-tc": {
+                                "type": "boolean",
+                                "examples": [
+                                    true
+                                ]
+                            },
+                            "cfm": {
+                                "type": "object",
+                                "properties": {
+                                    "west-mep": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 8191,
+                                        "examples": [
+                                            1
+                                        ]
+                                    },
+                                    "east-mep": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "maximum": 8191,
+                                        "examples": [
+                                            2
+                                        ]
+                                    },
+                                    "ccm-interval": {
+                                        "type": "integer",
+                                        "minimum": 4,
+                                        "maximum": 7,
+                                        "default": 4,
+                                        "examples": [
+                                            4
+                                        ]
+                                    }
+                                }
+                            }
+                        },
+                        "required": [
+                            "name",
+                            "ring",
+                            "control-vlan"
+                        ]
+                    }
+                }
+            }
+        },
         "switch": {
             "type": "object",
             "properties": {
@@ -2270,6 +2539,9 @@
                 },
                 "pim": {
                     "$ref": "#/$defs/switch.pim"
+                },
+                "erps": {
+                    "$ref": "#/$defs/switch.erps"
                 },
                 "dns": {
                     "type": "array",

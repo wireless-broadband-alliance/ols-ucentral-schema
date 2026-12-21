@@ -85,6 +85,9 @@
         "pim": {
             "$ref": "#/$defs/pim"
         },
+        "erps": {
+            "$ref": "#/$defs/erps"
+        },
         "uplink_interface": {
             "type": "string",
             "description": "Current interface that serves as the Uplink. Example Ethernet2."
@@ -1833,6 +1836,293 @@
                                 "type": "array",
                                 "items": {
                                     "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "erps": {
+            "description": "Operational state of ERPS (ITU-T G.8032 Ethernet Ring Protection Switching) on the switch.",
+            "type": "object",
+            "properties": {
+                "enabled": {
+                    "description": "Whether ERPS is enabled on the switch.",
+                    "type": "boolean"
+                },
+                "node-id": {
+                    "description": "Node identifier of this switch in the ERPS ring.",
+                    "type": "string"
+                },
+                "rings": {
+                    "description": "List of physical rings.",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "Name of the ring.",
+                                "type": "string"
+                            },
+                            "id": {
+                                "description": "Ring ID assigned by the switch.",
+                                "type": "integer",
+                                "minimum": 0
+                            },
+                            "enabled": {
+                                "description": "Whether the ring is enabled.",
+                                "type": "boolean"
+                            },
+                            "west-port": {
+                                "description": "West ring port.",
+                                "type": "string",
+                                "examples": [
+                                    "Ethernet1"
+                                ]
+                            },
+                            "east-port": {
+                                "description": "East ring port. An empty string for a sub-ring on an interconnection node, which has no east port.",
+                                "type": "string",
+                                "examples": [
+                                    "Ethernet2"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "instances": {
+                    "description": "List of ERPS instances.",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "name": {
+                                "description": "Name of the instance.",
+                                "type": "string"
+                            },
+                            "id": {
+                                "description": "Instance ID.",
+                                "type": "integer",
+                                "minimum": 0
+                            },
+                            "enabled": {
+                                "description": "Whether the instance is enabled.",
+                                "type": "boolean"
+                            },
+                            "ring": {
+                                "description": "Name of the ring this instance runs on.",
+                                "type": "string"
+                            },
+                            "control-vlan": {
+                                "description": "VLAN that carries R-APS control messages.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 4094
+                            },
+                            "node-state": {
+                                "description": "ERPS node state reported by the switch (for example Idle or Protection). Reported as text by the switch, so the set of values depends on the firmware.",
+                                "type": "string"
+                            },
+                            "node-type": {
+                                "description": "Node type reported by the switch (for example RPL owner). Reported as text by the switch, so the set of values depends on the firmware.",
+                                "type": "string"
+                            },
+                            "inclusion-vlan-groups": {
+                                "description": "Inclusion VLAN group IDs of this instance, as reported by the switch.",
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            },
+                            "ports": {
+                                "description": "Ring ports of this instance.",
+                                "type": "array",
+                                "items": {
+                                    "type": "object",
+                                    "properties": {
+                                        "direction": {
+                                            "description": "Which ring port this is.",
+                                            "type": "string",
+                                            "enum": [
+                                                "west",
+                                                "east"
+                                            ]
+                                        },
+                                        "port": {
+                                            "description": "Port name.",
+                                            "type": "string",
+                                            "examples": [
+                                                "Ethernet1"
+                                            ]
+                                        },
+                                        "port-state": {
+                                            "description": "Port state reported by the switch (for example Forwarding or Blocking). Reported as text by the switch, so the set of values depends on the firmware.",
+                                            "type": "string"
+                                        },
+                                        "local-sf": {
+                                            "description": "Local signal fail is active on this port.",
+                                            "type": "boolean"
+                                        },
+                                        "local-fs": {
+                                            "description": "Local forced switch is active on this port.",
+                                            "type": "boolean"
+                                        },
+                                        "local-ms": {
+                                            "description": "Local manual switch is active on this port.",
+                                            "type": "boolean"
+                                        },
+                                        "rpl": {
+                                            "description": "This port is the Ring Protection Link (RPL) port.",
+                                            "type": "boolean"
+                                        },
+                                        "mep": {
+                                            "description": "MEP bound to this port. Null if no MEP is bound or it could not be read.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
+                                        "statistics": {
+                                            "description": "R-APS statistics of this port. An empty object if the switch reported no counters for the port.",
+                                            "type": "object",
+                                            "properties": {
+                                                "local-sf-count": {
+                                                    "description": "Number of times a local signal fail was raised.",
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "local-clear-sf-count": {
+                                                    "description": "Number of times a local signal fail was cleared.",
+                                                    "type": "integer",
+                                                    "minimum": 0
+                                                },
+                                                "tx": {
+                                                    "description": "R-APS messages sent, counted by message type.",
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "sf": {
+                                                            "description": "Signal fail (SF) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "nr": {
+                                                            "description": "No request (NR) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "nr-rb": {
+                                                            "description": "No request, RPL blocked (NR-RB) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "fs": {
+                                                            "description": "Forced switch (FS) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "ms": {
+                                                            "description": "Manual switch (MS) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "event": {
+                                                            "description": "Event messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "health": {
+                                                            "description": "Health messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        }
+                                                    }
+                                                },
+                                                "rx": {
+                                                    "description": "R-APS messages received, counted by message type.",
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "sf": {
+                                                            "description": "Signal fail (SF) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "nr": {
+                                                            "description": "No request (NR) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "nr-rb": {
+                                                            "description": "No request, RPL blocked (NR-RB) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "fs": {
+                                                            "description": "Forced switch (FS) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "ms": {
+                                                            "description": "Manual switch (MS) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "event": {
+                                                            "description": "Event messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "health": {
+                                                            "description": "Health messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        }
+                                                    }
+                                                },
+                                                "ignored": {
+                                                    "description": "R-APS messages received and ignored, counted by message type.",
+                                                    "type": "object",
+                                                    "properties": {
+                                                        "sf": {
+                                                            "description": "Signal fail (SF) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "nr": {
+                                                            "description": "No request (NR) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "nr-rb": {
+                                                            "description": "No request, RPL blocked (NR-RB) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "fs": {
+                                                            "description": "Forced switch (FS) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "ms": {
+                                                            "description": "Manual switch (MS) messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "event": {
+                                                            "description": "Event messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        },
+                                                        "health": {
+                                                            "description": "Health messages.",
+                                                            "type": "integer",
+                                                            "minimum": 0
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }

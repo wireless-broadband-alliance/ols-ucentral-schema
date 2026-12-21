@@ -1,0 +1,244 @@
+description: ERPS (ITU-T G.8032 Ethernet Ring Protection Switching) configuration for the switch.
+  An empty object, or enable set to false, removes all ERPS configuration from the switch.
+  Supported on ECS4150, ECS5550 and ECS4125. Not supported on ECS2100.
+type: object
+properties:
+  enable:
+    description: Enable or disable ERPS globally. Required when the object is not empty.
+      When false, all ERPS configuration is removed and the other fields are ignored.
+    type: boolean
+    examples:
+    - true
+  node-id:
+    description: Node identifier of this switch in the ERPS ring, written as a MAC address with dashes.
+    type: string
+    pattern: "^([0-9A-Fa-f]{2}-){5}[0-9A-Fa-f]{2}$"
+    examples:
+    - 00-11-22-33-44-55
+  on-apply-failure:
+    description: Action taken if applying the ERPS configuration fails after the ring ports have been shut down.
+      keep-ports-down leaves the ring ports down, so no loop can form, but a switch that reaches
+      the cloud through a ring port becomes unreachable. restore-ports brings the ring ports back up,
+      which keeps the switch reachable but can cause a broadcast storm if the physical topology is a
+      loop without spanning tree protection.
+    type: string
+    enum:
+    - keep-ports-down
+    - restore-ports
+    default: keep-ports-down
+    examples:
+    - keep-ports-down
+  vlan-groups:
+    description: Named groups of VLANs. Rings and instances refer to a group by its name.
+      The number of groups that can be created depends on the switch model.
+    type: array
+    items:
+      type: object
+      properties:
+        name:
+          description: Name of the VLAN group. Must be unique within the VLAN groups.
+          type: string
+          pattern: "^[A-Za-z0-9_-]{1,12}$"
+          examples:
+          - data-vlans
+        vlans:
+          description: VLAN IDs that belong to this group.
+          type: array
+          items:
+            type: integer
+            minimum: 1
+            maximum: 4094
+          examples:
+          - - 10
+            - 20
+      required:
+      - name
+      - vlans
+  rings:
+    description: Physical rings, each identified by its two ring ports.
+      The number of rings that can be created depends on the switch model.
+    type: array
+    items:
+      type: object
+      properties:
+        name:
+          description: Name of the ring. Must be unique within the rings.
+          type: string
+          pattern: "^[A-Za-z0-9_-]{1,12}$"
+          examples:
+          - ring1
+        west-port:
+          description: West ring port. Must not be a LACP member, a static trunk member,
+            a spanning tree edge port, or a disabled port.
+          type: string
+          pattern: "^Ethernet[0-9]+$"
+          examples:
+          - Ethernet1
+        east-port:
+          description: East ring port. Omit it on an interconnection node, where a sub-ring uses only
+            the west port. A ring without an east-port must be used by an instance that sets major-ring.
+            The same port restrictions as west-port apply.
+          type: string
+          pattern: "^Ethernet[0-9]+$"
+          examples:
+          - Ethernet2
+        exclusion-vlan-groups:
+          description: Names of VLAN groups that are excluded from this ring.
+            A VLAN must not be in both an exclusion group of the ring and an inclusion group of an instance on it.
+          type: array
+          items:
+            type: string
+          examples:
+          - - vg-excluded
+      required:
+      - name
+      - west-port
+  instances:
+    description: ERPS instances. An instance runs the ERPS protocol on one ring.
+      The number of instances that can be created depends on the switch model.
+    type: array
+    items:
+      type: object
+      properties:
+        name:
+          description: Name of the instance. Must be unique within the instances.
+          type: string
+          pattern: "^[A-Za-z0-9_-]{1,12}$"
+          examples:
+          - inst1
+        id:
+          description: ERPS instance ID. If omitted, the switch assigns one.
+          type: integer
+          minimum: 1
+          maximum: 255
+          examples:
+          - 1
+        ring:
+          description: Name of the ring this instance runs on.
+          type: string
+          examples:
+          - ring1
+        control-vlan:
+          description: VLAN used to carry R-APS control messages. It must be a VLAN of one of the
+            inclusion-vlan-groups and must not be in an exclusion group of the ring.
+          type: integer
+          minimum: 1
+          maximum: 4094
+          examples:
+          - 100
+        inclusion-vlan-groups:
+          description: Names of VLAN groups protected by this instance. The control VLAN must be included.
+          type: array
+          items:
+            type: string
+          examples:
+          - - vg100
+        rpl-role:
+          description: Role of this node on the Ring Protection Link (RPL). Omit it for a regular ring node.
+            neighbor needs a ring that has an east-port.
+          type: string
+          enum:
+          - owner
+          - neighbor
+          examples:
+          - owner
+        guard-timer:
+          description: Guard timer in milliseconds, in steps of 10.
+          type: integer
+          minimum: 10
+          maximum: 2000
+          multipleOf: 10
+          default: 500
+          examples:
+          - 500
+        holdoff-timer:
+          description: Hold-off timer in milliseconds, in steps of 100.
+          type: integer
+          minimum: 0
+          maximum: 10000
+          multipleOf: 100
+          default: 0
+          examples:
+          - 0
+        wtr-timer:
+          description: Wait-to-restore timer in minutes.
+          type: integer
+          minimum: 1
+          maximum: 12
+          default: 5
+          examples:
+          - 5
+        revertive:
+          description: Enable or disable revertive switching. If omitted, the switch setting is not changed.
+          type: boolean
+          examples:
+          - true
+        meg-level:
+          description: Maintenance entity group (MEG) level of the CFM domain that ERPS binds to,
+            so that loss of continuity messages are treated as a signal fail.
+          type: integer
+          minimum: 0
+          maximum: 7
+          default: 1
+          examples:
+          - 1
+        raps-def-mac:
+          description: Use the default R-APS destination MAC address for R-APS messages.
+          type: boolean
+          default: true
+          examples:
+          - true
+        major-ring:
+          description: Name of the major ring instance that this instance is a sub-ring of.
+            Setting it makes this instance a sub-ring. It must refer to another instance that
+            is not a sub-ring and that uses a ring with an east-port. The ring of a sub-ring
+            instance must not have an east-port.
+          type: string
+          pattern: "^[A-Za-z0-9_-]{1,12}$"
+          examples:
+          - inst1
+        raps-without-vc:
+          description: Send R-APS messages of this sub-ring without a virtual channel.
+            Only valid together with major-ring.
+          type: boolean
+          examples:
+          - true
+        propagate-tc:
+          description: Propagate topology change notifications from this sub-ring to the major ring.
+            Only valid together with major-ring.
+          type: boolean
+          examples:
+          - true
+        cfm:
+          description: Connectivity Fault Management (CFM) binding of this instance.
+            The client creates the CFM structure from these values.
+          type: object
+          properties:
+            west-mep:
+              description: MEP ID of the maintenance endpoint on the west ring port.
+              type: integer
+              minimum: 1
+              maximum: 8191
+              examples:
+              - 1
+            east-mep:
+              description: MEP ID of the maintenance endpoint on the east ring port.
+                Needs a ring with an east-port. Must differ from west-mep.
+              type: integer
+              minimum: 1
+              maximum: 8191
+              examples:
+              - 2
+            ccm-interval:
+              description: Continuity check message (CCM) interval, using the IEEE 802.1ag
+                encoding. 4 is 1 second, 5 is 10 seconds, 6 is 1 minute and 7 is 10 minutes.
+              type: integer
+              minimum: 4
+              maximum: 7
+              default: 4
+              examples:
+              - 4
+      required:
+      - name
+      - ring
+      - control-vlan

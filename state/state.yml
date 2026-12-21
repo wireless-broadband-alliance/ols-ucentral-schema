@@ -58,6 +58,8 @@ properties:
     $ref: "https://ucentral.io/state/v1/lacp-trunks/"
   pim:
     $ref: "https://ucentral.io/state/v1/pim/"
+  erps:
+    $ref: "https://ucentral.io/state/v1/erps/"
   uplink_interface:
     type: string
     description:

@@ -244,6 +244,7 @@ properties:
       - Spanning-Tree-Per-VLAN-Rapid
       - Spanning-Tree-MSTP
       - BPDU-Guard
+      - ERPS
       # L3
       - SVI-StaticIPv4
       - SVI-StaticIPv6
