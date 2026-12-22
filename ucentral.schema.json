@@ -2663,6 +2663,12 @@
                                     "type": "boolean",
                                     "default": false
                                 },
+                                "proxy-reporting": {
+                                    "type": "boolean",
+                                    "examples": [
+                                        true
+                                    ]
+                                },
                                 "query-interval": {
                                     "type": "integer",
                                     "default": 1000

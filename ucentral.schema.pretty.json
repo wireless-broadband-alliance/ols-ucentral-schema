@@ -3126,6 +3126,13 @@
                                     "type": "boolean",
                                     "default": false
                                 },
+                                "proxy-reporting": {
+                                    "description": "Enable or disable IGMP snooping proxy reporting on this VLAN. When enabled, the switch suppresses duplicate IGMP reports and sends a single report to the multicast router. This per-VLAN setting takes precedence over the global services.igmp.enable setting. If omitted, the VLAN uses the global setting.",
+                                    "type": "boolean",
+                                    "examples": [
+                                        true
+                                    ]
+                                },
                                 "query-interval": {
                                     "description": "Defines the interval between sending IGMP general queries",
                                     "type": "integer",
@@ -3942,7 +3949,7 @@
             "type": "object",
             "properties": {
                 "enable": {
-                    "description": "This option defines if the IGMP/Multicast proxy shall be enabled on the device.",
+                    "description": "This option defines if the IGMP/Multicast proxy shall be enabled on the device. On switches, it is the switch-wide setting for IGMP snooping proxy reporting. A VLAN can override it with interfaces[].ipv4.multicast.igmp.proxy-reporting.",
                     "type": "boolean",
                     "default": false
                 }

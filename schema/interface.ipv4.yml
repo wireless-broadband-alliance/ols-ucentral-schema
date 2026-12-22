@@ -115,6 +115,15 @@ properties:
               Removes the group state when it receives an IGMP Leave report without sending an IGMP query message
             type: boolean
             default: false
+          proxy-reporting:
+            description:
+              Enable or disable IGMP snooping proxy reporting on this VLAN. When enabled, the switch
+              suppresses duplicate IGMP reports and sends a single report to the multicast router.
+              This per-VLAN setting takes precedence over the global services.igmp.enable setting.
+              If omitted, the VLAN uses the global setting.
+            type: boolean
+            examples:
+            - true
           query-interval:
             description:
               Defines the interval between sending IGMP general queries
