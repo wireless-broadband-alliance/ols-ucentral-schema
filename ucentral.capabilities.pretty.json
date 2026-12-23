@@ -300,6 +300,7 @@
                 "enum": [
                     "VLAN",
                     "VLAN-Voice",
+                    "VLAN-MAC-Based",
                     "Jumbo-Frames",
                     "Link-Aggregation-LACP",
                     "Link-Aggregation-Static",

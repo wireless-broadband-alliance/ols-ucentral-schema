@@ -19,6 +19,8 @@ properties:
     $ref: "https://ucentral.io/schema/v1/service/http/"
   igmp:
     $ref: "https://ucentral.io/schema/v1/service/igmp/"
+  mac-based-vlan:
+    $ref: "https://ucentral.io/schema/v1/service/mac-based-vlan/"
   radius-proxy:
     $ref: "https://ucentral.io/schema/v1/service/radius-proxy/"
   online-check:

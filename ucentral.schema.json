@@ -3380,6 +3380,41 @@
                 }
             }
         },
+        "service.mac-based-vlan": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "mac": {
+                        "type": "string",
+                        "format": "uc-mac",
+                        "examples": [
+                            "00:11:22:00:00:00"
+                        ]
+                    },
+                    "mask": {
+                        "type": "string",
+                        "format": "uc-mac",
+                        "default": "ff:ff:ff:ff:ff:ff"
+                    },
+                    "vid": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 4094
+                    },
+                    "priority": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 7,
+                        "default": 0
+                    }
+                },
+                "required": [
+                    "mac",
+                    "vid"
+                ]
+            }
+        },
         "service.radius-proxy": {
             "type": "object",
             "properties": {
@@ -3885,6 +3920,9 @@
                 },
                 "igmp": {
                     "$ref": "#/$defs/service.igmp"
+                },
+                "mac-based-vlan": {
+                    "$ref": "#/$defs/service.mac-based-vlan"
                 },
                 "radius-proxy": {
                     "$ref": "#/$defs/service.radius-proxy"

@@ -3841,6 +3841,46 @@
                         }
                     }
                 },
+                "mac-based-vlan": {
+                    "description": "MAC-based VLAN classification. An untagged ingress frame whose source MAC address matches an entry, after the mask is applied, is assigned to the VLAN of that entry instead of the port's native VLAN. If this section is present, it replaces the whole MAC-based VLAN table on the device.",
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "mac": {
+                                "description": "Source MAC address to match.",
+                                "type": "string",
+                                "format": "uc-mac",
+                                "examples": [
+                                    "00:11:22:00:00:00"
+                                ]
+                            },
+                            "mask": {
+                                "description": "Mask applied to the source MAC address before it is compared with mac. A mask of ff:ff:ff:00:00:00 matches all devices of one OUI.",
+                                "type": "string",
+                                "format": "uc-mac",
+                                "default": "ff:ff:ff:ff:ff:ff"
+                            },
+                            "vid": {
+                                "description": "VLAN ID assigned to frames that match this entry.",
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 4094
+                            },
+                            "priority": {
+                                "description": "802.1p priority assigned to frames that match this entry.",
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 7,
+                                "default": 0
+                            }
+                        },
+                        "required": [
+                            "mac",
+                            "vid"
+                        ]
+                    }
+                },
                 "radius-proxy": {
                     "description": "This section can be used to setup a radius security proxy instance (radsecproxy).",
                     "type": "object",
