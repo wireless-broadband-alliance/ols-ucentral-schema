@@ -122,6 +122,62 @@ properties:
                 type: string
                 examples:
                 - Ethernet1
+  port-breakout:
+    type: array
+    description:
+      QSFP parent ports that support port breakout. Only a device that
+      supports port breakout reports this property, so a controller can use
+      its presence to detect the feature. The mode is not part of the
+      configuration; it is changed on the device, for example with a script
+      command, and takes effect after the device reboots. port-list and
+      port-capabilities list only the ports that exist in the current mode;
+      a parent port in a 4x mode is not listed there, its sub-ports are.
+    items:
+      type: object
+      properties:
+        port:
+          type: string
+          description:
+            Name of the parent port.
+          examples:
+          - Ethernet16
+        modes:
+          type: array
+          description:
+            Modes supported on this parent port.
+          items:
+            type: string
+            enum:
+            - 1x100G
+            - 1x40G
+            - 4x25G
+            - 4x10G
+          examples:
+          - - 1x40G
+            - 4x10G
+        default-mode:
+          type: string
+          description:
+            Mode of the parent port when it has never been changed.
+          enum:
+          - 1x100G
+          - 1x40G
+          - 4x25G
+          - 4x10G
+          examples:
+          - 1x40G
+        sub-ports:
+          type: array
+          description:
+            Names of the sub-ports that exist while the parent port is in a
+            4x mode, in lane order.
+          items:
+            type: string
+          examples:
+          - - Ethernet18
+            - Ethernet19
+            - Ethernet20
+            - Ethernet21
   poe-capabilities:
     type: object
     description:

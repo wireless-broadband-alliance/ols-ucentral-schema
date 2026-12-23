@@ -74,6 +74,41 @@ properties:
         examples:
           - "ON"
           - "OFF"
+  port-breakout:
+    description:
+      Mode of each QSFP parent port that supports port breakout. Only a
+      device that supports port breakout reports this property. Sub-ports
+      are reported like any other port in the rest of the state.
+    type: array
+    items:
+      type: object
+      properties:
+        port:
+          description:
+            Name of the parent port.
+          type: string
+          examples:
+            - Ethernet16
+        config-mode:
+          description:
+            Mode set on the device for the parent port, used after the next
+            reboot. If it differs from oper-mode, the port changes mode at
+            the next reboot.
+          type: string
+          enum:
+            - 1x100G
+            - 1x40G
+            - 4x25G
+            - 4x10G
+        oper-mode:
+          description:
+            Mode the parent port uses now.
+          type: string
+          enum:
+            - 1x100G
+            - 1x40G
+            - 4x25G
+            - 4x10G
   ieee8021x:
     description:
       This section describes the global (device-wise) 802.1X (port access control) state and config applied.
